@@ -176,3 +176,29 @@ HTTP Status: **404 Not Found**
 ```json
 {}
 ```
+
+# Listing all calendar events for a contact in a reception
+`GET /contact/<contact_id>/reception/<reception_id>/calendar)`
+
+## Success
+
+Returns a list of calendar_entry objects in JSON format. An empty list is allowed, if no calendar are found.
+
+### Example response.
+
+HTTP status: **200 OK**
+
+```json
+{TODO}
+```
+
+# Listing all phonenumber for a contact in a reception
+`GET /contact/<contact_id>/reception/<reception_id>/phone)`
+## Success
+
+Returns a list of phonenumber objects in JSON format. An empty list is allowed, if no entries are found.
+
+# Listing a specific phonenumber for a contact in a reception
+`GET /contact/<contact_id>/reception/<reception_id>/phone/<phone_id>)`
+
+Returns a specific phonenumber object in JSON format, idenfied by the tuple {\<contact_id\>,\<reception_id\>,\<phone_id\>}
