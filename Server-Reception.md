@@ -65,9 +65,7 @@ HTTP 200 OK
 
 ```json
 {
-  "org_name": "AdaHeads K/S",
-  "website": "http://adaheads.com",
-  "identifier": "sip://adaheads",
-  "id": 1,
+   "reception_id" : <reception_id>,
+   "calendar_entries" : [<calendar_entry_object>+]
 }
 ```
