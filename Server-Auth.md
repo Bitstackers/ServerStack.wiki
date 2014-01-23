@@ -3,7 +3,6 @@ The authentication service handles login for the users and hands out token based
 # Create a new token
 
 `POST /token/create`
-
 With the object body: `{ type : (oauth2 | plain | kerberos), returnURL : URL, [credentials] }` will create a new token using either by pass-through of supplied credentials to a backend, or by redirecting them non-headless to an OAuth provider.
 
 ## Success
@@ -39,3 +38,32 @@ HTTP Status: **403 Forbidden**
    "description" : "Authentication failed."
  }
 ```
+
+# Retrieving the user associated with a token
+
+`GET /token/<token>`
+
+## Success
+
+The user object associated with the token is returned in the body of the response.
+
+### Example response.
+
+HTTP status: **200 OK**
+
+```json
+{}
+```
+
+## Failure - no user is associated with the token.
+
+An empty object is returned, along with a "not found" status.
+
+### Example response.
+
+HTTP status: **404 Not found**
+
+```json
+{}
+```
+
