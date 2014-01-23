@@ -25,7 +25,7 @@ HTTP status: **200 OK**
 
 ### Example response.
 
-HTTP status: **401 Bad request**
+HTTP status: **400 Bad request**
 
 ```json
 {
@@ -64,7 +64,7 @@ HTTP status: **307 Redirect returnURL?setToken=<new token>**
 
 ### Example response.
 
-HTTP status: **401 Bad request**
+HTTP status: **400 Bad request**
 
 ```json
 {
