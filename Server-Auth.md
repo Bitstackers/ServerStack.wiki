@@ -67,3 +67,58 @@ HTTP status: **404 Not found**
 {}
 ```
 
+# Validate the existence of a user
+
+`GET /token/<token>/validate`
+
+This method is a shorter/faster version of the `GET /token/<token>` method that does not require database interaction.
+
+## Success
+
+An empty object is returned along with a success status.
+
+### Example response.
+
+HTTP status: **200 OK**
+
+```json
+{}
+```
+## Failure - no user is associated with the token.
+
+An empty object is returned, along with a "not found" status.
+
+### Example response.
+
+HTTP status: **404 Not found**
+
+```json
+{}
+```
+
+# Invalidate a token
+
+`GET /token/<token>/invalidate`
+
+## Success
+
+An empty object is returned along with a success status.
+
+### Example response.
+
+HTTP status: **200 OK**
+
+```json
+{}
+```
+## Failure - no user is associated with the token.
+
+An empty object is returned, along with a "not found" status.
+
+### Example response.
+
+HTTP status: **404 Not found**
+
+```json
+{}
+```
