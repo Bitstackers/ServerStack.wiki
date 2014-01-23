@@ -38,14 +38,19 @@ The client is responsible for deciding which contacts (at which organizations) s
 
 The server maps a contact at an organization to a number of actual delivery addresses (using the ```messaging_addresses``` table).  An actual delivery address will only appear once in a message delivery (with the highest of the selected visibilities for that address).
 
-```HTTP
-POST /message/send?[to=<contact_id>@<organization_id>{,<contact_id>@<organization_id>}&]
-                   [cc=<contact_id>@<organization_id>{,<contact_id>@<organization_id>}&]
-                   [bcc=<contact_id>@<organization_id>{,<contact_id>@<organization_id>}&]
-                   message=<message>
+`
+POST /message/send
+`
+
+```json
+{
+  "to"      : [<contact_id>@<organization_id>+],
+  "cc"      : [<contact_id>@<organization_id>*],
+  "bcc"     : [<contact_id>@<organization_id>*],
+  "message" : <message>
 ```
 
-Send \<message\> to the listed contacts using the selected visibilities ("to", "cc" or "bcc").
+Sends \<message\> to the listed contacts using the selected visibilities ("to", "cc" or "bcc").
 
 ### Condition: Success. The message was sent.
 
