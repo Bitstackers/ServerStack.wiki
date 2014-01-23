@@ -1,9 +1,56 @@
 The authentication service handles login for the users and hands out token based on identity/user mappings set in the database.
 
-# Create a new token
+# Create a new token - asynchronously
 
 `POST /token/create`
-With the object body: `{ type : (oauth2 | plain | kerberos), returnURL : URL, [credentials] }` will create a new token using either by pass-through of supplied credentials to a backend, or by redirecting them non-headless to an OAuth provider.
+With the object body: `{ type : (plain | kerberos | md5), returnURL : <URL>, <credentials> }` will create a new token and return it in the body of the reponse.
+The method will pass-through the supplied credentials to a backend and based on the response generate a token or notify the user of an authentication failure.
+
+## Success
+
+The token will be returned in the `token` field of the body.
+
+### Example response.
+
+HTTP status: **200 OK**
+
+```json
+{
+   "status"  : "ok",
+   "token"   : <token>
+ }
+```
+
+## Failure - There is an error in the request body
+
+### Example response.
+
+HTTP status: **401 Bad request**
+
+```json
+{
+   "status"      : "bad request",
+   "description" : "Invalid, missing or malformed parameters"
+ }
+```
+
+## Failure - The backend did not validate the user.
+
+### Example response
+
+HTTP Status: **403 Forbidden**
+
+```json
+{
+   "status"      : "forbidden",
+   "description" : "Authentication failed."
+ }
+```
+
+# Create a new token - via external provider
+
+`GET /token/create`
+With the object body: `{ type : (oauth2 | opendid), returnURL : URL }` will create a new token using by actively redirecting OAuth, OpenID (or other) provider.
 
 ## Success
 
