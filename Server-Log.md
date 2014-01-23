@@ -1,41 +1,16 @@
-The Log service centralizes log information and provides a syslog-ish REST-interface for client applications.
+The Log service centralizes log information and provides a syslog-ish REST-interface for client applications. Three levels are available:
 
-# Debug messages
+* Info
+* Error
+* Critical
 
-`POST /log/debug`
+The meaning and severity of these should be obvious. Note that Alice use syslog to handle all logging, and syslog truncates log messages with a size larger than 1K. Also pre- and postfixed whitespace is removed from the log message before it is written to syslog.
 
-With the object body: `{ "message" : <string> }` will send an event with the message <string> to the debug stream.
+# Log messages
 
-## Success
+`POST /log/[info | error | critical]`
 
-An empty object is returned along with a success status.
-
-### Example response.
-
-HTTP status: **200 OK**
-
-```json
-{}
-```
-
-## Failure - malformed request object
-
-### Example response.
-
-HTTP status: **401 Bad request**
-
-```json
-{
-   "status"      : "bad request",
-   "description" : "Invalid, missing or malformed parameters"
- }
-```
-
-# Info messages
-
-`POST /log/info`
-
-With the object body: `{ "message" : <string> }` will send an event with the message <string> to the info stream.
+With the object body: `{ "message" : <string> }` will send an event with the message <string> to the corresponding stream.
 
 ## Success
 
@@ -51,71 +26,12 @@ HTTP status: **200 OK**
 
 ## Failure - malformed request object
 
-### Example response.
-
-HTTP status: **401 Bad request**
-
-```json
-{
-   "status"      : "bad request",
-   "description" : "Invalid, missing or malformed parameters"
- }
-```
-
-# Error messages
-
-`POST /log/error`
-
-With the object body: `{ "message" : <string> }` will send an event with the message <string> to the error stream.
-
-## Success
-
-An empty object is returned along with a success status.
+If the `message` field is empty (or all whitespace) then the request is ignored and this error message is returned.
+The description may be more or less specific on what the actual error is.
 
 ### Example response.
 
-HTTP status: **200 OK**
-
-```json
-{}
-```
-
-## Failure - malformed request object
-
-### Example response.
-
-HTTP status: **401 Bad request**
-
-```json
-{
-   "status"      : "bad request",
-   "description" : "Invalid, missing or malformed parameters"
- }
-```
-
-# Critical messages
-
-`POST /log/critical`
-
-With the object body: `{ "message" : <string> }` will send an event with the message <string> to the critical stream.
-
-## Success
-
-An empty object is returned along with a success status.
-
-### Example response.
-
-HTTP status: **200 OK**
-
-```json
-{}
-```
-
-## Failure - malformed request object
-
-### Example response.
-
-HTTP status: **401 Bad request**
+HTTP status: **400 Bad request**
 
 ```json
 {
