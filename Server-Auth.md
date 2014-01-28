@@ -1,5 +1,16 @@
 The authentication service handles login for the users and hands out token based on identity/user mappings set in the database.
 
+# Oauth2 whitelist
+
+```
+http://auth.adaheads.com/oauth2callback
+https://auth.adaheads.com/oauth2callback
+http://localhost:8080/token/oauth2callback
+http://alice.adaheads.com:4050/token/oauth2callback
+```
+
+Can be managed [here](https://cloud.google.com/console/project/apps~adaheads-auth-service).
+
 # Create a new token - asynchronously
 
 `POST /token/create`
