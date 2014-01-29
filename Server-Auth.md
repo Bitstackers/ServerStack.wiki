@@ -1,8 +1,18 @@
 The authentication service handles login for the users and hands out token based on identity/user mappings set in the database.
 
-The authentication process is outlined below
+## Discussion
 
-![Authentication Sequence](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQXV0aGVudGljYXRpb24gU2VxdWVuY2UKCkNsaWVudCAgICAgICAgIC0-KyBTdGFjayBzZXJ2aWNlIDogUmVzdHJpY3RlZGVkIHJlc291cmNlIAoAGQ4ANQVBdXRoAAgKOiBDaGVjayBzdXBwbGllZCB0b2tlbgoAFw4gLT4tAGERVmFsaWQAgSQGc3RhdHVzAFsSLSAAgSwOAIEiBQCBFQUKCg&s=rose)
+To lower the latency of the stack services, a token caching strategy could be deployed. This, however, involves a few steps to work without resulting in an inconsistent state across services. Design suggestions are:
+ * Invalidate cache based on expiry timestamp. Refreshing tokens independent of user requests leads to _potential_ higher - but predictable - bandwidth consumption.
+ * Add an event socket to the authentication server which notifies all active servers about the invalidation of a token
+
+Apart from that, it may be beneficial to implement authentication service interface as a regular socket (or domain socket) to remove the overhead of HTTP, which in this case is significant.
+
+## Design
+
+The authentication process is outlined below. The stack service represents a generic service from our software stack which requires a valid identity to either map to local ACL, or merely verify that the user is logged into the system.
+
+![Authentication Sequence](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQXV0aGVudGljYXRpb24gU2VxdWVuY2UKCkNsaWVudCAgICAgICAgICAtPisgU3RhY2sgc2VydmljZSA6IFJlc3RyaWN0ZWRlZCByZXNvdXJjZSAKABkOADUGQXV0aAAJCjogWyBUb2tlbiBzdXBwbGllZCBdIENoZWNrIHRva2VuCgAhDiAtLT4-LQBuEVZhbGlkAIEyBnN0YXR1cwBqEC0tPj4gAIE6DwCBMQUAgSQFCgoK&s=rose)
 
 # Oauth2 whitelist
 
