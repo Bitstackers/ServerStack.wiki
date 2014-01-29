@@ -1,5 +1,9 @@
 The authentication service handles login for the users and hands out token based on identity/user mappings set in the database.
 
+The authentication process is outlined below
+
+![Authentication Sequence](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQXV0aGVudGljYXRpb24gU2VxdWVuY2UKCkNsaWVudCAgICAgICAgIC0-KyBTdGFjayBzZXJ2aWNlIDogUmVzdHJpY3RlZGVkIHJlc291cmNlIAoAGQ4ANQVBdXRoAAgKOiBDaGVjayBzdXBwbGllZCB0b2tlbgoAFw4gLT4tAGERVmFsaWQAgSQGc3RhdHVzAFsSLSAAgSwOAIEiBQCBFQUKCg&s=rose)
+
 # Oauth2 whitelist
 
 ```
