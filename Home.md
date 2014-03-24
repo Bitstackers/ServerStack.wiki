@@ -2,7 +2,7 @@
 
 * [Protocol Authentication](wiki/Protocol-Token)
 * [Protocol Contact](wiki/Protocol-Contact)
-* [Protocol Log](wiki/Server-Log)
+* [Protocol Log](wiki/Protocol-Log)
 * [Protocol Message](wiki/Protocol-Message)
 * [Protocol Reception](wiki/Server-Reception)
 
