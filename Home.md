@@ -1,6 +1,10 @@
 ## Protocol
+
 * [Protocol Authentication](wiki/Server-Auth)
 * [Protocol Contact](wiki/Server-Contact)
 * [Protocol Log](wiki/Server-Log)
-* [Protocol Message](wiki/Server-Message)
+* [Protocol Message](wiki/Protocol-Message)
 * [Protocol Reception](wiki/Server-Reception)
+
+See also the system-wide [protocol overview](https://github.com/AdaHeads/Hosted-Telephone-Reception-System/wiki/Protocol-overview).
+
