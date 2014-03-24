@@ -1,6 +1,6 @@
 ## Protocol
 
-* [Protocol Authentication](wiki/Server-Auth)
+* [Protocol Authentication](wiki/Protocol-Token)
 * [Protocol Contact](wiki/Server-Contact)
 * [Protocol Log](wiki/Server-Log)
 * [Protocol Message](wiki/Protocol-Message)
