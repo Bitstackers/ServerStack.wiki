@@ -4,7 +4,7 @@
 * [Protocol Contact](wiki/Protocol-Contact)
 * [Protocol Log](wiki/Protocol-Log)
 * [Protocol Message](wiki/Protocol-Message)
-* [Protocol Reception](wiki/Server-Reception)
+* [Protocol Reception](wiki/Protocol-Reception)
 
 See also the system-wide [protocol overview](https://github.com/AdaHeads/Hosted-Telephone-Reception-System/wiki/Protocol-overview).
 
