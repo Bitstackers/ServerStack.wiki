@@ -3,7 +3,7 @@ storage of (draft) messages.
 
 It has the following name-spaces:
 
-- [`/message/draft`](Protocol-Message-Draft]
-- [`/message/list`](Protocol-Message-List]
-- [`/message/send`](Protocol-Message-Send]
+- [`/message/draft`](Protocol-Message-Draft)
+- [`/message/list`](Protocol-Message-List)
+- [`/message/send`](Protocol-Message-Send)
 
