@@ -1,36 +1,4 @@
-# Drafts
-
-## Creating a new draft
-
-`POST /message/draft`
-
-With a `<draft_object>` in the body of the request.
-
-Pushes a the supplied `<draft_object>` into draft list of the client. 
-
-## Updating an existing draft
-
-`PUT /message/draft/<draft_id>/`
-
-With a `<draft_object>` in the body of the request.
-
-Pushes a new version of the `<draft_object>` into draft list of the client. 
-
-## Getting a list current drafts
-
-`GET /message/draft/list`
-
-Returns the draft list associated with current the client.
-
 # Messages
-
-## Getting the list of sent messages
-
-```HTTP
-GET /message/list
-```
-
-Returns a list of previously sent messages
 
 ## Send
 
@@ -69,7 +37,7 @@ HTTP 400 Bad Request
 }
 ```
 
-#### Condition: Error. No contacts selected.
+### Condition: Error. No contacts selected.
 
 HTTP 400 Bad Request
 
@@ -80,7 +48,7 @@ HTTP 400 Bad Request
 }
 ```
 
-#### Condition: Error. \<contact_id\>@\<organization_id\> does not exist.
+### Condition: Error. \<contact_id\>@\<organization_id\> does not exist.
 
 HTTP 404 Not Found
 
@@ -91,7 +59,7 @@ HTTP 404 Not Found
 }
 ```
 
-#### Condition: Error. No messaging addresses selected.
+### Condition: Error. No messaging addresses selected.
 
 HTTP 404 Not Found
 
@@ -101,3 +69,4 @@ HTTP 404 Not Found
   "description": "none of the passed contacts have an enabled messaging address in the database"
 }
 ```
+
