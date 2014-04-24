@@ -2,7 +2,7 @@
 
 ## Send
 
-The client is responsible for deciding which contacts (at which organizations) should receive a message - and for indicating the wished visibility of the recipient.  The actual recipient visibility may be lower with some messaging protocols.
+The client is responsible for deciding which contacts (at which organizations) should receive a message - and for indicating the wished visibility of the recipient.  The actual recipient visibility may be lower with some messaging protocols. For instance, email enables everyone to see the full distribution list (except for, of course, bcc recipients), whereas SMS does not have a recipient list at all.
 
 The server maps a contact at an organization to a number of actual delivery addresses (using the ```messaging_addresses``` table).  An actual delivery address will only appear once in a message delivery (with the highest of the selected visibilities for that address).
 
@@ -12,13 +12,70 @@ POST /message/send
 
 ```json
 {
-  "to"      : [<contact_id>@<organization_id>+],
-  "cc"      : [<contact_id>@<organization_id>*],
-  "bcc"     : [<contact_id>@<organization_id>*],
-  "subject" : <String>,
-  "message" : <message>,
+    "taken_from": "Callee name",
+    "from_company": "Callee company",
+    "message": "Actual message body",
+    "phone": "5599333",
+    "cellphone": "4000000",
+    "urgent": true,
+    "context": {
+        "contact": {
+            "id": 1,
+            "name": "Thomas Løcke"
+        },
+        "reception": {
+            "id": 1,
+            "name": "AdaHeads K/S"
+        }
+    },
+    "taken_by_agent": {
+        "id": 2,
+        "name": "Kim Rostgaard Christensen"
+    },
+    "to": [
+        {
+            "contact": {
+                "id": 1,
+                "name": "Thomas Løcke"
+            },
+            "reception": {
+                "id": 1,
+                "name": "AdaHeads K/S"
+            },
+            "role": "to"
+        }
+    ],
+    "cc": [
+        {
+            "contact": {
+                "id": 2,
+                "name": "Trine Løcke"
+            },
+            "reception": {
+                "id": 1,
+                "name": "AdaHeads K/S"
+            },
+            "role": "cc"
+        }
+    ],
+    "bcc": [
+        {
+            "contact": {
+                "id": 3,
+                "name": "Steen Løcke"
+            },
+            "reception": {
+                "id": 1,
+                "name": "AdaHeads K/S"
+            },
+            "role": "bcc"
+        }
+    ]
 }
 ```
+The subject of the message is generated server-side and is both dependant on templates and transport types (email, sms).
+
+Every recipient is fully dereferenced (contact name, reception name) by the client and stored as-sent in the database.
 
 Sends \<message\> to the listed contacts using the selected visibilities ("to", "cc" or "bcc").
 
