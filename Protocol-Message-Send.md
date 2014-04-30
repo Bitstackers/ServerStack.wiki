@@ -12,12 +12,12 @@ POST /message/send
 
 ```json
 {
-    "taken_from": "Callee name",
-    "from_company": "Callee company",
+    "callee" : {"name"      : "Callee name",
+                "company"   : "Callee company",
+                "cellphone" : "4000000", 
+                "phone": "5599333"},
     "message": "Actual message body",
-    "phone": "5599333",
-    "cellphone": "4000000",
-    "urgent": true,
+    "flags" : ["urgent"],
     "context": {
         "contact": {
             "id": 1,
@@ -27,10 +27,6 @@ POST /message/send
             "id": 1,
             "name": "AdaHeads K/S"
         }
-    },
-    "taken_by_agent": {
-        "id": 2,
-        "name": "Kim Rostgaard Christensen"
     },
     "to": [
         {
@@ -74,6 +70,10 @@ POST /message/send
 }
 ```
 The subject of the message is generated server-side and is both dependant on templates and transport types (email, sms).
+
+The callee object contains optional information, which - if omitted - will be filled out with default information by the server.
+
+The flags are arbitrary information which will be stored directly as-is (JSON map) in the database. It is up to the individual templates whether to use the information or not.
 
 Every recipient is fully dereferenced (contact name, reception name) by the client and stored as-sent in the database.
 
