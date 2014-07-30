@@ -7,6 +7,7 @@
 | CallFlowControlWrapper | 4243 |
 | CDRServer              | 4090 |
 | ContactServer          | 4010 |
+| DialplanCompiler       | 4110 |
 | LogServer              | 4020 |
 | ManagementServer       | 4100 |
 | MessageDispatcher      | 4070 |
