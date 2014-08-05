@@ -6,5 +6,5 @@
 GET /message/list
 ```
 
-Returns a list of previously sent messages
+Returns a list of previously sent or saved message objects.
 
