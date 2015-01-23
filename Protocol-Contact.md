@@ -12,90 +12,102 @@ If the reception, identified by the supplied id exists, a list of contact object
 HTTP status: **200 OK**
 
 ```json
-{
-    "contacts": [
-        { 
-            "reception_id": 1,
-            "contact_id": 7,
-            "wants_messages": true,
-            "enabled": true,
-            "full_name": "Ulrik Jønsson",
-            "contact_type": "human",
-            "backup": [
+[
+    {
+        "contact_id": 66,
+        "reception_id": 4,
+        "department": "Plumbing",
+        "wants_messages": true,
+        "enabled": true,
+        "full_name": "Mario Mario",
+        "distribution_list": {
+            "to": [
                 {
-                    "value": "Karl Rostgaard Christensen",
-                    "priority": 1
+                    "contact": {
+                        "id": 66,
+                        "name": "Mario Mario"
+                    },
+                    "reception": {
+                        "id": 4,
+                        "name": "Hansen VVS A/S"
+                    }
                 }
             ],
-            "emailaddresses": [],
-            "handling": [],
-            "telephonenumbers": [
+            "cc": [],
+            "bcc": []
+        },
+        "contact_type": "human",
+        "phones": [],
+        "endpoints": [],
+        "backup": [
+            "Luigi Mario"
+        ],
+        "emailaddresses": [
+            "mario@hansenvvs.dk"
+        ],
+        "handling": [
+            "Take a message"
+        ],
+        "workhours": [
+            "Hverdage 07:00 – 18:00",
+            "Weekend: 10:00 - 14:00"
+        ],
+        "tags": [
+            "Super"
+        ],
+        "info": "Stuff",
+        "position": "CPO (Cheif pluming officer)",
+        "relations": "Brother of Luigi Mario",
+        "responsibility": "Jumping around"
+    },
+    {
+        "contact_id": 67,
+        "reception_id": 4,
+        "department": "Pipes",
+        "wants_messages": true,
+        "enabled": true,
+        "full_name": "Luigi Mario",
+        "distribution_list": {
+            "to": [
                 {
-                    "value": "12345678",
-                    "priority": 1
+                    "contact": {
+                        "id": 67,
+                        "name": "Luigi Mario"
+                    },
+                    "reception": {
+                        "id": 4,
+                        "name": "Hansen VVS A/S"
+                    }
                 }
             ],
-            "workhours": [],
-            "tags": [
-                "Granvej",
-                "Mosekrogen"
-            ],
-            "department": "",
-            "info": "",
-            "position": "",
-            "relations": "",
-            "responsibility": ""
+            "cc": [],
+            "bcc": []
         },
-        {
-            "reception_id": 1,
-            "contact_id": 17,
-            "wants_messages": true,
-            "enabled": true,
-            "full_name": "Helga Helgason",
-            "contact_type": "human"
-        },
-        {
-            "reception_id": 1,
-            "contact_id": 18,
-            "wants_messages": true,
-            "enabled": true,
-            "full_name": "Martinus Martinussen",
-            "contact_type": "human"
-        },
-        {
-            "reception_id": 1,
-            "contact_id": 19,
-            "wants_messages": true,
-            "enabled": true,
-            "full_name": "Bob Børgesen",
-            "contact_type": "human"
-        },
-        {
-            "reception_id": 1,
-            "contact_id": 20,
-            "wants_messages": true,
-            "enabled": true,
-            "full_name": "Charlie Carstensen",
-            "contact_type": "human"
-        },
-        {
-            "reception_id": 1,
-            "contact_id": 21,
-            "wants_messages": true,
-            "enabled": true,
-            "full_name": "Alice Arnesen",
-            "contact_type": "human"
-        },
-        {
-            "reception_id": 1,
-            "contact_id": 46,
-            "wants_messages": true,
-            "enabled": true,
-            "full_name": "Carlo Connemara",
-            "contact_type": "human"
-        }
-    ]
-}
+        "contact_type": "human",
+        "phones": [],
+        "endpoints": [],
+        "backup": [
+            "Mario Mario"
+        ],
+        "emailaddresses": [
+            "luigi@hansenvvs.dk"
+        ],
+        "handling": [
+            "Call his brother Mario, or take a message"
+        ],
+        "workhours": [
+            "Hverdage 07:00 – 18:00",
+            "Weekend: 10:00 - 14:00"
+        ],
+        "tags": [
+            "Super"
+        ],
+        "info": "Handles the dirty stuff",
+        "position": "Assistant",
+        "relations": "Brother of Mario Mario",
+        "responsibility": "Taller stuff"
+    }
+]
 ```
 ## Failure
 
